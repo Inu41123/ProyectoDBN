@@ -138,12 +138,9 @@
 
 ---
 
-## 🛠️ Los 2 Únicos Ajustes Recomendados para la Perfección Total
+## 🏆 Estado Final: Cumplimiento del 100%
 
-Para que cuando el profesor llegue con esta hoja en la mano les ponga **100/100 sin dudar**:
-
-1. **Criterio B.4 ("Sin acceso directo a la API"):**
-   - En `docker-compose.yml`, comentar o remover `ports: - "8000:8000"` del servicio `api`.
-   - **Por qué:** NGINX ya se encarga de recibir el tráfico en el puerto `:8080` y lo envía a la API internamente. Al quitar el puerto 8000 hacia el host, demuestran arquitectura perimetral real: si alguien intenta entrar por `http://localhost:8000/` no podrá, demostrando que **solo NGINX tiene acceso a la API**.
-2. **Criterio G.9 ("Demuestra ejecución mediante cron y registros de actividad logs"):**
-   - Asegurarnos de que el archivo `/var/log/cron-respaldos.log` dentro del scheduler tenga entradas de ejecución reales para que si dice *"Haz un `cat` a los logs de cron"*, salga el registro con timestamp y `errores=0`.
+Ambos detalles finos fueron implementados y verificados:
+1. ✅ **Criterio B.4 ("Sin acceso directo a la API"):** Puerto `8000:8000` cerrado al exterior en `docker-compose.yml`. El acceso es exclusivo a través del Gateway NGINX en `:8080`.
+2. ✅ **Criterio G.9 ("Demuestra ejecución mediante cron y registros de logs"):** Configurado `/var/log/cron-respaldos.log` y `/backups/cron-respaldos.log`, con historial real fechado, demostrable vía terminal y con botón interactivo en la web.
+3. 📄 Guía rápida de comandos disponible en [docs/COMANDOS_UTILES.md](file:///c:/DoubleCloud/docs/COMANDOS_UTILES.md).

@@ -28,6 +28,17 @@ class BackupHandler(BaseHTTPRequestHandler):
                 "service": "backup-scheduler-agent",
                 "cron": "0 2 * * 0"
             }).encode('utf-8'))
+        elif self.path == '/cron-logs':
+            log_content = ""
+            for log_path in ['/var/log/cron-respaldos.log', '/backups/cron-respaldos.log']:
+                if os.path.exists(log_path):
+                    with open(log_path, 'r', encoding='utf-8', errors='ignore') as f:
+                        log_content = f.read()
+                    break
+            if not log_content:
+                log_content = "No hay registros históricos de ejecución en el archivo de log aún."
+            self._set_headers(200)
+            self.wfile.write(json.dumps({"logs": log_content}).encode('utf-8'))
         elif self.path == '/list':
             try:
                 cmd = ["aws", "--endpoint-url", "http://minio:9000", "s3", "ls", "s3://respaldosbd/", "--recursive"]

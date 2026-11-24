@@ -383,6 +383,22 @@ def descargar_respaldo(key: str):
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Error al descargar respaldo: {str(e)}")
 
+@app.get("/api/backups/logs")
+def obtener_logs_cron():
+    """Retorna el historial de ejecuciones y logs registrados por el demonio crond."""
+    try:
+        resp = requests.get("http://backup-scheduler:8088/cron-logs", timeout=5)
+        if resp.status_code == 200:
+            return resp.json()
+        raise HTTPException(status_code=resp.status_code, detail="Error al consultar logs del scheduler")
+    except requests.exceptions.RequestException:
+        # Fallback local al archivo de backups si el scheduler no responde
+        log_file = os.path.join("..", "backups", "cron-respaldos.log")
+        if os.path.exists(log_file):
+            with open(log_file, "r", encoding="utf-8") as f:
+                return {"logs": f.read()}
+        return {"logs": "No se pudo conectar con el agente para leer los logs."}
+
 # =========================================================================
 # MONITOR DE SALUD DETALLADO Y MÉTRICAS (KPIS)
 # =========================================================================

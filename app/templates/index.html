@@ -284,9 +284,12 @@
                             <h4 class="fw-bold mb-1"><i class="bi bi-cloud-arrow-up text-warning me-2"></i>Centro de Control de Respaldos</h4>
                             <p class="text-secondary small mb-0">Dispara respaldos en tiempo real hacia SILO S3 y monitorea los artefactos disponibles para recuperación ante desastres.</p>
                         </div>
-                        <div class="d-flex gap-2">
+                        <div class="d-flex gap-2 flex-wrap">
                             <button id="btnEjecutarBackup" class="btn btn-warning btn-sm px-3 fw-semibold" onclick="dispararRespaldoManual()">
                                 <i class="bi bi-lightning-charge-fill me-1"></i> Ejecutar Respaldo Manual Ahora
+                            </button>
+                            <button class="btn btn-outline-warning btn-sm px-3" onclick="mostrarLogsCron()" title="Ver historial de actividad de crond">
+                                <i class="bi bi-file-earmark-text me-1"></i> Ver Logs de Cron
                             </button>
                             <button class="btn btn-outline-light btn-sm px-3" onclick="cargarRespaldos()">
                                 <i class="bi bi-arrow-clockwise me-1"></i> Refrescar S3
@@ -501,6 +504,6 @@
 
     <!-- Bootstrap 5 JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="/static/js/app.js?v=2.2"></script>
+    <script src="/static/js/app.js?v=2.3"></script>
 </body>
 </html>

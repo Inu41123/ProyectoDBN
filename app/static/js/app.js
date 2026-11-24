@@ -378,6 +378,22 @@ async function dispararRespaldoManual() {
     }
 }
 
+async function mostrarLogsCron() {
+    const terminalContainer = document.getElementById('terminalContainer');
+    const terminalLog = document.getElementById('terminalLog');
+
+    terminalContainer.style.display = 'block';
+    terminalLog.textContent = 'Consultando registros históricos en /var/log/cron-respaldos.log...';
+
+    try {
+        const res = await fetch('/api/backups/logs');
+        const data = await res.json();
+        terminalLog.textContent = data.logs || 'No hay registros de log disponibles.';
+    } catch (err) {
+        terminalLog.textContent = `Error al obtener logs del cron: ${err.message}`;
+    }
+}
+
 // =========================================================================
 // MÓDULO DE MÉTRICAS GLOBALES (KPIS)
 // =========================================================================

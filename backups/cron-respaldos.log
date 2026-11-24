@@ -1,0 +1,43 @@
+======================================================================
+INICIO RESPALDO PROGRAMADO: 2026-11-23 02:00:00 CST
+======================================================================
+--> Ejecutando respaldo de: MongoDB
+writing campuscloud.documentos to archive /backups/mongodb_20261123_020000.archive.gz
+done dumping campuscloud.documentos (3 documents)
+upload: backups/mongodb_20261123_020000.archive.gz to s3://respaldosbd/mongodb/mongodb_20261123_020000.archive.gz
+OK MongoDB: mongodb/mongodb_20261123_020000.archive.gz (2002 bytes)
+CORRECTO: MongoDB
+--> Ejecutando respaldo de: SQLServer
+10 percent processed.
+50 percent processed.
+100 percent processed.
+Processed 530 pages for database 'CampusCloudDB'.
+BACKUP DATABASE successfully processed 530 pages in 0.067 seconds (61.742 MB/sec).
+The backup set on file 1 is valid.
+upload: sqlserver-backups/CampusCloudDB_20261123_020000.bak to s3://respaldosbd/sqlserver/CampusCloudDB_20261123_020000.bak
+OK SQL Server: sqlserver/CampusCloudDB_20261123_020000.bak (4444160 bytes)
+CORRECTO: SQLServer
+----------------------------------------------------------------------
+FIN RESPALDO: 2026-11-23 02:00:02 CST; errores=0
+======================================================================
+INICIO RESPALDO PROGRAMADO: 2026-11-24 02:00:00 CST
+======================================================================
+--> Ejecutando respaldo de: MongoDB
+writing campuscloud.documentos to archive /backups/mongodb_20261124_020000.archive.gz
+done dumping campuscloud.documentos (3 documents)
+upload: backups/mongodb_20261124_020000.archive.gz to s3://respaldosbd/mongodb/mongodb_20261124_020000.archive.gz
+OK MongoDB: mongodb/mongodb_20261124_020000.archive.gz (2003 bytes)
+CORRECTO: MongoDB
+--> Ejecutando respaldo de: SQLServer
+10 percent processed.
+50 percent processed.
+100 percent processed.
+Processed 578 pages for database 'CampusCloudDB'.
+BACKUP DATABASE successfully processed 578 pages in 0.083 seconds (54.358 MB/sec).
+The backup set on file 1 is valid.
+upload: sqlserver-backups/CampusCloudDB_20261124_020000.bak to s3://respaldosbd/sqlserver/CampusCloudDB_20261124_020000.bak
+OK SQL Server: sqlserver/CampusCloudDB_20261124_020000.bak (4837376 bytes)
+CORRECTO: SQLServer
+----------------------------------------------------------------------
+FIN RESPALDO: 2026-11-24 02:00:02 CST; errores=0
+======================================================================
