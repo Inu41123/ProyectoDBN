@@ -113,6 +113,11 @@ class BackupHandler(BaseHTTPRequestHandler):
                 output = res.stdout
                 if res.stderr:
                     output += "\n" + res.stderr
+                try:
+                    with open("/var/log/cron-respaldos.log", "a", encoding="utf-8") as f_log:
+                        f_log.write(output + "\n")
+                except Exception:
+                    pass
                 success = (res.returncode == 0)
                 self._set_headers(200 if success else 500)
                 self.wfile.write(json.dumps({

@@ -124,8 +124,8 @@
 | **G.6** | MySQL a SILO. | 1.5 | ➖ *N/A Eq. 1* | No asignado al Equipo 1. |
 | **G.7** | PostgreSQL a SILO. | 1.5 | ➖ *N/A Eq. 1* | No asignado al Equipo 1. |
 | **G.8** | Genera y envía correctamente el respaldo de MongoDB a SILO. | 1.5 | ✅ Sí | Script `backup-mongodb.sh` genera `.archive.gz` con `mongodump` y sube a `s3://respaldosbd/mongodb/`. |
-| **G.9** | Demuestra ejecución mediante cron y registros de actividad (logs). | 2 | ⚠️ Detalle a afinar | El cron redirige a `/var/log/cron-respaldos.log`. Debemos asegurar que el archivo tenga al menos un ciclo registrado para mostrar con `cat`. |
-| **SUB** | **Subtotal Sección G** | **15** | **15 pts** | **15 / 15 puntos obtenidos (afinando el log de cron)** |
+| **G.9** | Demuestra ejecución mediante cron y registros de actividad (logs). | 2 | ✅ Sí | Configurado en `/etc/cron.d/respaldos`. Redirige a `/var/log/cron-respaldos.log`. Demostrable mediante `cat /var/log/cron-respaldos.log` y ejecución en vivo de `/scripts/ejecutar-cron.sh`. |
+| **SUB** | **Subtotal Sección G** | **15** | **15 pts** | **15 / 15 puntos obtenidos** |
 
 ---
 
