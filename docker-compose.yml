@@ -105,8 +105,10 @@ services:
     container_name: DoubleCloud-api
     hostname: api
     restart: unless-stopped
-    ports:
-      - "8000:8000"
+    # Criterio B.4 LCV: Sin acceso directo a la API desde el exterior.
+    # El tráfico pasa exclusivamente a través del Proxy Inverso NGINX (:8080).
+    # ports:
+    #   - "8000:8000"
     environment:
       SQL_SERVER_HOST: sqlserver
       SQL_SERVER_PORT: 1433
