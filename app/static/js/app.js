@@ -535,14 +535,27 @@ async function enviarComandoTerminal(e) {
 
     if (cmd.toLowerCase() === 'help') {
         screen.innerHTML += `<span class="text-success fw-bold">root@scheduler:~$</span> ${cmd}\n`;
-        screen.innerHTML += `<span class="text-warning">Comandos sugeridos para evaluación:</span>
-  • <span class="text-info">cat /etc/cron.d/respaldos</span>               -> Ver regla programada del cron
-  • <span class="text-info">cat /var/log/cron-respaldos.log</span>           -> Ver historial de logs y auditoría
-  • <span class="text-info">aws --endpoint-url http://minio:9000 s3 ls s3://respaldosbd/ --recursive --human-readable</span> -> Listar S3
-  • <span class="text-info">sh /scripts/backup-semanal.sh</span>             -> Ejecutar ciclo completo de respaldo
-  • <span class="text-info">date</span>                                      -> Ver hora y zona horaria del servidor
-  • <span class="text-info">uname -a</span>                                  -> Información del kernel y sistema Linux
-  • <span class="text-info">clear</span>                                     -> Limpiar pantalla\n\n`;
+        screen.innerHTML += `<span class="text-warning">Comandos recomendados para la evaluación:</span>
+  • <span class="text-info">cat /etc/cron.d/respaldos</span>
+    -> Ver la regla del Cron (Cada domingo a las 02:00 AM CST)
+  • <span class="text-info">cat /var/log/cron-respaldos.log</span>
+    -> Ver el historial de auditoría y ejecución de los respaldos
+  • <span class="text-info">aws --endpoint-url http://minio:9000 s3 ls s3://respaldosbd/ --recursive --human-readable</span>
+    -> Listar todos los archivos almacenados en la nube SILO S3
+  • <span class="text-info">sh /scripts/backup-semanal.sh</span>
+    -> Disparar el respaldo secuencial inmediato (Mongo + SQL Server)
+  • <span class="text-info">mongosh --host mongodb --port 27017 -u admin -p Mongo123 --authenticationDatabase admin --eval "db.adminCommand('ping')"</span>
+    -> Probar conectividad y ping con MongoDB CLI
+  • <span class="text-info">mongosh --host mongodb --port 27017 -u admin -p Mongo123 --authenticationDatabase admin --eval "use campuscloud; db.documentos.find()"</span>
+    -> Consultar colecciones y documentos de MongoDB por CLI
+  • <span class="text-info">/opt/mssql-tools18/bin/sqlcmd -S sqlserver -U sa -P 'SqlServer2025!Campus' -C -Q "SELECT id, nombre, email, rol FROM CampusCloudDB.dbo.Usuarios;"</span>
+    -> Consultar usuarios en SQL Server por CLI
+  • <span class="text-info">df -h /backups</span>
+    -> Ver espacio libre en el volumen persistente de respaldos
+  • <span class="text-info">date</span>
+    -> Ver fecha, hora y zona horaria actual del servidor
+  • <span class="text-info">clear</span>
+    -> Limpiar la pantalla de la terminal\n\n`;
         screen.scrollTop = screen.scrollHeight;
         return;
     }
