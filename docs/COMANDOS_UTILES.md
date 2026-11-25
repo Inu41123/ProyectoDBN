@@ -35,8 +35,6 @@ curl.exe -i http://localhost:8080/api/health
 # Salida esperada: HTTP/1.1 200 OK con JSON de estado {"status":"healthy",...}
 ```
 
-> **Qué decir:**  
-> *"Profesor, la API no expone ningún puerto al exterior; vive exclusivamente en la red privada de Docker. Al intentar acceder al puerto 8000 se rechaza la conexión, demostrando que NGINX en el puerto 8080 es el único gateway perimetral autorizado."*
 
 ---
 

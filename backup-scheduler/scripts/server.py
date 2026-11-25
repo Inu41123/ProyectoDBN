@@ -142,6 +142,51 @@ class BackupHandler(BaseHTTPRequestHandler):
             except Exception as e:
                 self._set_headers(500)
                 self.wfile.write(json.dumps({"success": False, "error": str(e)}).encode('utf-8'))
+        elif self.path == '/exec':
+            try:
+                content_len = int(self.headers.get('Content-Length', 0))
+                post_body = self.rfile.read(content_len).decode('utf-8')
+                data = json.loads(post_body) if post_body else {}
+                cmd = data.get('command', '').strip()
+
+                if not cmd:
+                    self._set_headers(400)
+                    self.wfile.write(json.dumps({"error": "Comando vacío"}).encode('utf-8'))
+                    return
+
+                # Filtro de comandos peligrosos
+                forbidden = ['rm ', 'rmdir', 'kill', 'shutdown', 'reboot', 'mkfs', 'dd if=', ':(){ :|:& };:']
+                if any(bad in cmd.lower() for bad in forbidden):
+                    self._set_headers(403)
+                    self.wfile.write(json.dumps({
+                        "output": "⛔ ACCESO DENEGADO: El comando contiene operaciones destructivas no permitidas por la política de seguridad cloud.\n",
+                        "returncode": 1
+                    }).encode('utf-8'))
+                    return
+
+                # Ejecutar comando
+                res = subprocess.run(
+                    cmd,
+                    shell=True,
+                    capture_output=True,
+                    text=True,
+                    timeout=20
+                )
+                output = res.stdout
+                if res.stderr:
+                    output += ("\n" if output else "") + res.stderr
+
+                self._set_headers(200)
+                self.wfile.write(json.dumps({
+                    "output": output if output else "(Comando ejecutado sin salida en terminal)\n",
+                    "returncode": res.returncode
+                }).encode('utf-8'))
+            except subprocess.TimeoutExpired:
+                self._set_headers(504)
+                self.wfile.write(json.dumps({"output": "⏱️ ERROR: El comando excedió el tiempo límite de ejecución (20s)\n", "returncode": 124}).encode('utf-8'))
+            except Exception as e:
+                self._set_headers(500)
+                self.wfile.write(json.dumps({"output": f"Error interno: {str(e)}\n", "returncode": 1}).encode('utf-8'))
         else:
             self._set_headers(404)
             self.wfile.write(json.dumps({"error": "Ruta no encontrada"}).encode('utf-8'))

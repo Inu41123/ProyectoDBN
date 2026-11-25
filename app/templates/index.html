@@ -143,6 +143,11 @@
                     <i class="bi bi-cloud-arrow-up me-2 text-warning"></i> Respaldos Cloud (SILO S3 & Scheduler)
                 </button>
             </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link px-4 py-3" id="terminal-tab" data-bs-toggle="tab" data-bs-target="#terminal-pane" type="button" role="tab">
+                    <i class="bi bi-terminal-fill me-2 text-info"></i> Terminal Cloud Interactiva
+                </button>
+            </li>
         </ul>
 
         <!-- Tab Content -->
@@ -330,6 +335,56 @@
                     </div>
                 </div>
             </div>
+
+            <!-- PANE 4: TERMINAL CLOUD INTERACTIVA (CLOUDSHELL) -->
+            <div class="tab-pane fade" id="terminal-pane" role="tabpanel">
+                <div class="card border-secondary shadow-lg overflow-hidden">
+                    <!-- Terminal Top Bar estilo macOS/Linux -->
+                    <div class="d-flex justify-content-between align-items-center bg-black px-3 py-2 border-bottom border-secondary">
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="rounded-circle bg-danger d-inline-block" style="width: 12px; height: 12px;"></span>
+                            <span class="rounded-circle bg-warning d-inline-block" style="width: 12px; height: 12px;"></span>
+                            <span class="rounded-circle bg-success d-inline-block" style="width: 12px; height: 12px;"></span>
+                            <span class="text-secondary font-monospace small ms-2"><i class="bi bi-terminal me-1 text-info"></i> root@DoubleCloud-backup-scheduler:~ (bash)</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="badge bg-success-subtle text-success border border-success-subtle small font-monospace"><i class="bi bi-broadcast me-1"></i>SESIÓN ACTIVA</span>
+                            <button class="btn btn-outline-secondary btn-sm py-0 px-2 font-monospace" onclick="limpiarTerminal()" title="Limpiar Terminal"><i class="bi bi-eraser"></i> Limpiar</button>
+                        </div>
+                    </div>
+
+                    <!-- Quick Command Action Buttons -->
+                    <div class="bg-dark p-2 border-bottom border-secondary d-flex gap-2 flex-wrap align-items-center">
+                        <small class="text-secondary font-monospace me-1"><i class="bi bi-lightning-fill text-warning"></i> Atajos:</small>
+                        <button class="btn btn-sm btn-outline-light font-monospace py-1" onclick="ejecutarComandoRapido('cat /etc/cron.d/respaldos')">📋 Regla Cron</button>
+                        <button class="btn btn-sm btn-outline-light font-monospace py-1" onclick="ejecutarComandoRapido('cat /var/log/cron-respaldos.log')">📄 Logs Auditoría</button>
+                        <button class="btn btn-sm btn-outline-light font-monospace py-1" onclick="ejecutarComandoRapido('aws --endpoint-url http://minio:9000 s3 ls s3://respaldosbd/ --recursive --human-readable')">☁️ Listar S3</button>
+                        <button class="btn btn-sm btn-outline-light font-monospace py-1" onclick="ejecutarComandoRapido('/opt/mssql-tools18/bin/sqlcmd -S sqlserver -U sa -P \'SqlServer2025!Campus\' -C -Q &quot;SELECT id, nombre, email, rol FROM CampusCloudDB.dbo.Usuarios;&quot;')">🗄️ Consultar SQL</button>
+                        <button class="btn btn-sm btn-outline-light font-monospace py-1" onclick="ejecutarComandoRapido('mongosh --host mongodb --port 27017 -u admin -p Mongo123 --authenticationDatabase admin --eval &quot;db.adminCommand(\'ping\')&quot;')">🍃 Ping Mongo</button>
+                        <button class="btn btn-sm btn-outline-warning font-monospace py-1 fw-bold" onclick="ejecutarComandoRapido('sh /scripts/backup-semanal.sh')">⚡ Backup Ahora</button>
+                    </div>
+
+                    <!-- Terminal Screen Output -->
+                    <div id="terminalScreen" class="p-3 bg-black text-light font-monospace" style="height: 380px; overflow-y: auto; font-size: 0.88rem; line-height: 1.5; white-space: pre-wrap;"><span class="text-info fw-bold">======================================================================
+  DoubleCloud Linux CloudShell v1.0 — Consola de Diagnóstico Cloud
+  Entorno: Oracle Linux 9 / RHEL9 | Contenedor: DoubleCloud-backup-scheduler
+  Herramientas integradas: AWS CLI v2, sqlcmd 18, mongodump 8, crond
+======================================================================</span>
+Escribe un comando o presiona un botón de atajo superior.
+Escribe <span class="text-warning">help</span> para ver la lista de comandos disponibles.
+
+</div>
+
+                    <!-- Terminal Command Input Line -->
+                    <form id="terminalForm" onsubmit="enviarComandoTerminal(event)" class="d-flex align-items-center bg-black px-3 py-2 border-top border-secondary font-monospace">
+                        <span class="text-success fw-bold me-2 user-select-none">root@scheduler:~$</span>
+                        <input type="text" id="terminalInput" class="form-control form-control-sm bg-transparent border-0 text-white font-monospace p-0 shadow-none" placeholder="Escribe un comando (ej: aws s3 ls, date, uptime, cat...) y presiona Enter" autocomplete="off" spellcheck="false">
+                        <button type="submit" id="btnEnviarComando" class="btn btn-primary btn-sm ms-2 font-monospace px-3 py-1">
+                            <i class="bi bi-arrow-return-left"></i> Enviar
+                        </button>
+                    </form>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -504,6 +559,6 @@
 
     <!-- Bootstrap 5 JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="/static/js/app.js?v=2.3"></script>
+    <script src="/static/js/app.js?v=2.4"></script>
 </body>
 </html>

@@ -1,0 +1,35 @@
+COMANDOS POR SI CUALQUIER COSA ASI BIEN ACA
+
+Ver arquitectura 
+
+docker compose ps  o  ver el docker compose
+
+
+
+ver ngnix funcionando 
+
+-abrir ningx config
+python: http://localhost:8000/
+ningx: http://localhost:8080/
+
+
+
+CONSOLA EN SILO
+
+http://localhost:9001
+
+credenciales
+    minioadmin
+    CampusCloud2025!
+
+
+VER LA AUTOMATIZACION DEL CRON Y LOG
+
+- contendor
+
+ver tareas: docker exec DoubleCloud-backup-scheduler cat /etc/cron.d/respaldos
+
+respaldo manual: docker exec DoubleCloud-backup-scheduler sh /scripts/backup-semanal.sh
+
+ver logs: docker exec DoubleCloud-backup-scheduler cat /var/log/cron-respaldos.log
+

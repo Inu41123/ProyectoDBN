@@ -1,6 +1,7 @@
 import os
 import time
 import requests
+from pydantic import BaseModel
 from fastapi import FastAPI, HTTPException, Request, Query, UploadFile, File, Form
 from fastapi.responses import HTMLResponse, JSONResponse, FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
@@ -557,3 +558,24 @@ def health_detailed():
         "timestamp": datetime.now().isoformat(),
         "servicios": servicios
     }
+
+# =========================================================================
+# CONSOLA WEB CLOUDSHELL INTERACTIVA (TERMINAL)
+# =========================================================================
+class TerminalPayload(BaseModel):
+    command: str
+
+@app.post("/api/terminal/exec")
+def ejecutar_comando_terminal(payload: TerminalPayload):
+    """Ejecuta un comando en el agente scheduler y retorna la salida de terminal."""
+    try:
+        resp = requests.post(
+            "http://backup-scheduler:8088/exec",
+            json={"command": payload.command},
+            timeout=25
+        )
+        if resp.status_code in (200, 403):
+            return resp.json()
+        raise HTTPException(status_code=resp.status_code, detail="Error al ejecutar comando en el scheduler")
+    except requests.exceptions.RequestException as e:
+        raise HTTPException(status_code=503, detail=f"No se pudo conectar con el agente terminal: {str(e)}")

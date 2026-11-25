@@ -486,6 +486,94 @@ async function consultarSaludNube() {
 }
 
 // =========================================================================
+// MÓDULO TERMINAL CLOUD INTERACTIVA (CLOUDSHELL)
+// =========================================================================
+const terminalHistory = [];
+let terminalHistoryIndex = -1;
+
+function limpiarTerminal() {
+    const screen = document.getElementById('terminalScreen');
+    if (screen) {
+        screen.innerHTML = `<span class="text-info fw-bold">======================================================================
+  DoubleCloud Linux CloudShell v1.0 — Consola de Diagnóstico Cloud
+  Entorno: Oracle Linux 9 / RHEL9 | Contenedor: DoubleCloud-backup-scheduler
+  Herramientas integradas: AWS CLI v2, sqlcmd 18, mongodump 8, crond
+======================================================================</span>
+Escribe un comando o presiona un botón de atajo superior.
+Escribe <span class="text-warning">help</span> para ver la lista de comandos disponibles.\n\n`;
+    }
+}
+
+function ejecutarComandoRapido(cmd) {
+    const input = document.getElementById('terminalInput');
+    if (input) {
+        input.value = cmd;
+        enviarComandoTerminal();
+    }
+}
+
+async function enviarComandoTerminal(e) {
+    if (e) e.preventDefault();
+    const input = document.getElementById('terminalInput');
+    const screen = document.getElementById('terminalScreen');
+    const btn = document.getElementById('btnEnviarComando');
+    if (!input || !screen) return;
+
+    const cmd = input.value.trim();
+    if (!cmd) return;
+
+    // Guardar en historial
+    terminalHistory.push(cmd);
+    terminalHistoryIndex = terminalHistory.length;
+    input.value = '';
+
+    // Manejo de comandos locales
+    if (cmd.toLowerCase() === 'clear') {
+        limpiarTerminal();
+        return;
+    }
+
+    if (cmd.toLowerCase() === 'help') {
+        screen.innerHTML += `<span class="text-success fw-bold">root@scheduler:~$</span> ${cmd}\n`;
+        screen.innerHTML += `<span class="text-warning">Comandos sugeridos para evaluación:</span>
+  • <span class="text-info">cat /etc/cron.d/respaldos</span>               -> Ver regla programada del cron
+  • <span class="text-info">cat /var/log/cron-respaldos.log</span>           -> Ver historial de logs y auditoría
+  • <span class="text-info">aws --endpoint-url http://minio:9000 s3 ls s3://respaldosbd/ --recursive --human-readable</span> -> Listar S3
+  • <span class="text-info">sh /scripts/backup-semanal.sh</span>             -> Ejecutar ciclo completo de respaldo
+  • <span class="text-info">date</span>                                      -> Ver hora y zona horaria del servidor
+  • <span class="text-info">uname -a</span>                                  -> Información del kernel y sistema Linux
+  • <span class="text-info">clear</span>                                     -> Limpiar pantalla\n\n`;
+        screen.scrollTop = screen.scrollHeight;
+        return;
+    }
+
+    // Imprimir comando en pantalla
+    screen.innerHTML += `<span class="text-success fw-bold">root@scheduler:~$</span> ${cmd}\n`;
+    screen.scrollTop = screen.scrollHeight;
+
+    if (btn) btn.disabled = true;
+
+    try {
+        const res = await fetch('/api/terminal/exec', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ command: cmd })
+        });
+        const data = await res.json();
+        
+        const isOk = data.returncode === 0;
+        const colorClass = isOk ? 'text-light' : 'text-danger';
+        screen.innerHTML += `<span class="${colorClass}">${data.output || ''}</span>\n`;
+    } catch (err) {
+        screen.innerHTML += `<span class="text-danger">Error de comunicación con la terminal: ${err.message}</span>\n\n`;
+    } finally {
+        if (btn) btn.disabled = false;
+        screen.scrollTop = screen.scrollHeight;
+        input.focus();
+    }
+}
+
+// =========================================================================
 // INICIALIZACIÓN AL CARGAR LA PÁGINA
 // =========================================================================
 document.addEventListener('DOMContentLoaded', () => {
@@ -500,6 +588,37 @@ document.addEventListener('DOMContentLoaded', () => {
         backupTab.addEventListener('shown.bs.tab', () => {
             cargarRespaldos();
             cargarEstadisticas();
+        });
+    }
+
+    // Terminal Input Keyboard Shortcuts (Historial con flechas arriba/abajo)
+    const termInput = document.getElementById('terminalInput');
+    if (termInput) {
+        termInput.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (terminalHistoryIndex > 0) {
+                    terminalHistoryIndex--;
+                    termInput.value = terminalHistory[terminalHistoryIndex];
+                }
+            } else if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                if (terminalHistoryIndex < terminalHistory.length - 1) {
+                    terminalHistoryIndex++;
+                    termInput.value = terminalHistory[terminalHistoryIndex];
+                } else {
+                    terminalHistoryIndex = terminalHistory.length;
+                    termInput.value = '';
+                }
+            }
+        });
+    }
+
+    const termTab = document.getElementById('terminal-tab');
+    if (termTab) {
+        termTab.addEventListener('shown.bs.tab', () => {
+            const input = document.getElementById('terminalInput');
+            if (input) input.focus();
         });
     }
 });
