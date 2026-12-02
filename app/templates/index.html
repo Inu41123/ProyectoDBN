@@ -362,6 +362,7 @@
                         <button class="btn btn-sm btn-outline-light font-monospace py-1" onclick="ejecutarComandoRapido('/opt/mssql-tools18/bin/sqlcmd -S sqlserver -U sa -P \'SqlServer2025!Campus\' -C -Q &quot;SELECT id, nombre, email, rol FROM CampusCloudDB.dbo.Usuarios;&quot;')">🗄️ Consultar SQL</button>
                         <button class="btn btn-sm btn-outline-light font-monospace py-1" onclick="ejecutarComandoRapido('mongosh --host mongodb --port 27017 -u admin -p Mongo123 --authenticationDatabase admin --eval &quot;db.adminCommand(\'ping\')&quot;')">🍃 Ping Mongo</button>
                         <button class="btn btn-sm btn-outline-warning font-monospace py-1 fw-bold" onclick="ejecutarComandoRapido('sh /scripts/backup-semanal.sh')">⚡ Backup Ahora</button>
+                        <button class="btn btn-sm btn-outline-info font-monospace py-1" onclick="ejecutarComandoRapido('sh /scripts/ejecutar-cron.sh')" title="Simula exactamente la ejecución disparada por crond">⏰ Simular Cron</button>
                     </div>
 
                     <!-- Terminal Screen Output -->
@@ -559,6 +560,6 @@ Escribe <span class="text-warning">help</span> para ver la lista de comandos dis
 
     <!-- Bootstrap 5 JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="/static/js/app.js?v=2.5"></script>
+    <script src="/static/js/app.js?v=2.6"></script>
 </body>
 </html>

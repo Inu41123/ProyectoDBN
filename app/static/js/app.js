@@ -544,6 +544,8 @@ async function enviarComandoTerminal(e) {
     -> Listar todos los archivos almacenados en la nube SILO S3
   • <span class="text-info">sh /scripts/backup-semanal.sh</span>
     -> Disparar el respaldo secuencial inmediato (Mongo + SQL Server)
+  • <span class="text-info">sh /scripts/ejecutar-cron.sh</span>
+    -> Simular exactamente el disparador del Cron (carga entorno y ejecuta el respaldo)
   • <span class="text-info">mongosh --host mongodb --port 27017 -u admin -p Mongo123 --authenticationDatabase admin --eval "db.adminCommand('ping')"</span>
     -> Probar conectividad y ping con MongoDB CLI
   • <span class="text-info">mongosh --host mongodb --port 27017 -u admin -p Mongo123 --authenticationDatabase admin --eval "use campuscloud; db.documentos.find()"</span>
