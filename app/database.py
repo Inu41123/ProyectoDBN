@@ -10,13 +10,13 @@ from datetime import datetime
 SQL_HOST = os.getenv("SQL_SERVER_HOST", "sqlserver")
 SQL_PORT = int(os.getenv("SQL_SERVER_PORT", 1433))
 SQL_USER = os.getenv("SQL_SERVER_USER", "sa")
-SQL_PASSWORD = os.getenv("SQL_SERVER_PASSWORD", "SqlServer2025!Campus")
-SQL_DB_NAME = "CampusCloudDB"
+SQL_PASSWORD = os.getenv("SQL_SERVER_PASSWORD", "")
+SQL_DB_NAME = os.getenv("SQL_SERVER_DB", "CampusCloudDB")
 
 MONGO_HOST = os.getenv("MONGO_HOST", "mongodb")
 MONGO_PORT = int(os.getenv("MONGO_PORT", 27017))
 MONGO_USER = os.getenv("MONGO_USER", "admin")
-MONGO_PASSWORD = os.getenv("MONGO_PASSWORD", "Mongo123")
+MONGO_PASSWORD = os.getenv("MONGO_PASSWORD", "")
 MONGO_DB_NAME = os.getenv("MONGO_DB", "campuscloud")
 
 # =========================================================================

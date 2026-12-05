@@ -546,11 +546,11 @@ async function enviarComandoTerminal(e) {
     -> Disparar el respaldo secuencial inmediato (Mongo + SQL Server)
   • <span class="text-info">sh /scripts/ejecutar-cron.sh</span>
     -> Simular exactamente el disparador del Cron (carga entorno y ejecuta el respaldo)
-  • <span class="text-info">mongosh --host mongodb --port 27017 -u admin -p Mongo123 --authenticationDatabase admin --eval "db.adminCommand('ping')"</span>
+  • <span class="text-info">mongosh --host mongodb --port 27017 -u "$MONGO_INITDB_ROOT_USERNAME" -p "$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin --eval "db.adminCommand('ping')"</span>
     -> Probar conectividad y ping con MongoDB CLI
-  • <span class="text-info">mongosh --host mongodb --port 27017 -u admin -p Mongo123 --authenticationDatabase admin --eval "use campuscloud; db.documentos.find()"</span>
+  • <span class="text-info">mongosh --host mongodb --port 27017 -u "$MONGO_INITDB_ROOT_USERNAME" -p "$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin --eval "use campuscloud; db.documentos.find()"</span>
     -> Consultar colecciones y documentos de MongoDB por CLI
-  • <span class="text-info">/opt/mssql-tools18/bin/sqlcmd -S sqlserver -U sa -P 'SqlServer2025!Campus' -C -Q "SELECT id, nombre, email, rol FROM CampusCloudDB.dbo.Usuarios;"</span>
+  • <span class="text-info">/opt/mssql-tools18/bin/sqlcmd -S sqlserver -U sa -P "$MSSQL_SA_PASSWORD" -C -Q "SELECT id, nombre, email, rol FROM CampusCloudDB.dbo.Usuarios;"</span>
     -> Consultar usuarios en SQL Server por CLI
   • <span class="text-info">df -h /backups</span>
     -> Ver espacio libre en el volumen persistente de respaldos

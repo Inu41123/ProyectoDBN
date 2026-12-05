@@ -49,13 +49,15 @@ flowchart TD
 
 ---
 
-## 🔑 3. Credenciales Predeterminadas para Pruebas
+## 🔑 3. Configuración de Credenciales (`.env`)
 
-| Servicio | Usuario | Contraseña / Clave | Base de Datos / Bucket |
-| :--- | :--- | :--- | :--- |
-| **SQL Server** | `sa` | `SqlServer2025!Campus` | `CampusCloudDB` |
-| **MongoDB** | `admin` | `Mongo123` | `campuscloud` (auth: `admin`) |
-| **SILO (S3)** | `minioadmin` | `CampusCloud2025!` | Bucket: `respaldosbd` |
+Las credenciales y secretos del entorno están desacoplados mediante variables de entorno en `.env` (ignorado en Git). Antes de iniciar los servicios, copia `.env.example` a `.env` y define tus propias claves seguras:
+
+| Servicio | Variables en `.env` | Base de Datos / Bucket |
+| :--- | :--- | :--- |
+| **SQL Server** | `MSSQL_SA_PASSWORD`, `MSSQL_DATABASE` | `CampusCloudDB` (usuario `sa`) |
+| **MongoDB** | `MONGO_INITDB_ROOT_USERNAME`, `MONGO_INITDB_ROOT_PASSWORD` | `campuscloud` (auth: `admin`) |
+| **SILO (S3)** | `MINIO_ROOT_USER`, `MINIO_ROOT_PASSWORD` | Bucket: `respaldosbd` |
 
 ---
 
