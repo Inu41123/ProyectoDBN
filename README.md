@@ -118,21 +118,19 @@ docker exec DoubleCloud-backup-scheduler aws --endpoint-url http://minio:9000 s3
 
 ---
 
-## 📚 7. Documentación Técnica Detallada por Fases
+## 📚 7. Documentación Técnica de Arquitectura
 
-El proyecto cuenta con documentación modular y detallada para cada etapa de la evaluación:
+El proyecto cuenta con documentación modular por etapa de implementación:
 
-- 📋 [**Checklist Global del Proyecto**](docs/CHECKLIST_GLOBAL.md): Seguimiento de entregables y rúbrica.
 - 🐳 [**Fase 1: Infraestructura y Orquestación Docker**](docs/FASE1_INFRAESTRUCTURA.md): Configuración de red, volúmenes y persistencia.
 - ⚡ [**Fase 2: Aplicación Web y Endpoints CRUD**](docs/FASE2_CRUD_API.md): Modelos Pydantic, motor FastAPI, Bootstrap 5 y upload de archivos.
 - 🔀 [**Fase 3: Gateway NGINX y Swagger**](docs/FASE3_NGINX_PROXY.md): Reglas de ruteo, límites de carga (100M) y proxy inverso.
 - ⏱️ [**Fase 4: Agente Backup-Scheduler**](docs/FASE4_SCHEDULER_INFRA.md): Dockerfile RHEL9, clientes `sqlcmd`/`mongodump` y crond.
 - ☁️ [**Fase 5: Pipeline S3 y Disaster Recovery**](docs/FASE5_RESPALDOS_S3.md): Sincronización a SILO, checksums y restauración.
-- 🎓 [**Fase 6: Guía Maestra de Exposición para el Equipo**](docs/FASE6_GUIA_EXPOSICION.md): Distribución de roles (Héctor, Cristian, Elan), comandos seguros de terminal y respuestas a preguntas trampa.
 
 ---
 
-## 👥 8. Integrantes del Equipo 1
-- **Héctor** — *Líder de Infraestructura & Proxy Gateway*
-- **Cristian** — *Arquitectura de Datos & Backend API*
-- **Elan** — *Ingeniero de Respaldos & Almacenamiento Cloud*
+## 👥 8. Autores
+- **Héctor** — *Infraestructura Docker, Red & Proxy Gateway (NGINX)*
+- **Cristian** — *Arquitectura de Datos & Backend API (FastAPI)*
+- **Elan** — *Automatización de Respaldos & Almacenamiento S3*

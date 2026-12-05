@@ -116,7 +116,7 @@ docker exec DoubleCloud-backup-scheduler aws --endpoint-url http://minio:9000 s3
    ```
 2. Restauración hacia una base de datos o en la base principal con `--drop`:
    ```sh
-   mongorestore --host mongodb --port 27017 -u admin -p Mongo123 --authenticationDatabase admin --archive=/backups/restore.archive.gz --gzip --nsInclude="campuscloud.*"
+   mongorestore --host mongodb --port 27017 -u "$MONGO_INITDB_ROOT_USERNAME" -p "$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin --archive=/backups/restore.archive.gz --gzip --nsInclude="campuscloud.*"
    ```
 
 ### 4.2 Restauración de SQL Server 2025
@@ -126,7 +126,7 @@ docker exec DoubleCloud-backup-scheduler aws --endpoint-url http://minio:9000 s3
    ```
 2. Restauración con `sqlcmd`:
    ```sh
-   /opt/mssql-tools18/bin/sqlcmd -S sqlserver -U sa -P 'SqlServer2025!Campus' -C -Q "
+   /opt/mssql-tools18/bin/sqlcmd -S sqlserver -U sa -P "$MSSQL_SA_PASSWORD" -C -Q "
    RESTORE DATABASE CampusCloudDB FROM DISK = '/var/opt/mssql/backup/restore.bak' WITH REPLACE;
    "
    ```

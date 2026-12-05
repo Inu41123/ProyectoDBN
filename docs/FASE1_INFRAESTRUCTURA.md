@@ -50,10 +50,10 @@ Se orquestó una infraestructura completa basada en contenedores Docker para sop
 | :--- | :--- | :--- | :---: | :--- | :--- | :--- |
 | **NGINX** | `DoubleCloud-nginx` | `nginx:alpine` | `8080:80` | N/A | N/A | Proxy inverso hacia la API central |
 | **API Backend** | `DoubleCloud-api` | `doublecloud-api` (local) | `8000:8000` | N/A | N/A | Lógica de negocio y endpoints CRUD |
-| **SQL Server** | `DoubleCloud-sqlserver` | `mcr.microsoft.com/mssql/server:2025-latest` | `1434:1433` | `sa` | `SqlServer2025!Campus` | Base de datos relacional (Usuarios/Roles) |
-| **MongoDB** | `DoubleCloud-mongodb` | `mongo:8` | `27018:27017` | `admin` | `Mongo123` | Base de datos documental (Ficheros/Docs) |
-| **SILO (S3)** | `DoubleCloud-silo` | `pgsty/silo:latest` | `9000:9000`<br>`9001:9001` | `minioadmin` | `CampusCloud2025!` | Puerto 9000: API S3<br>Puerto 9001: Consola Web |
-| **Duplicati** | `DoubleCloud-duplicati` | `linuxserver/duplicati:latest` | `8200:8200` | admin (inicial) | Config en Web UI<br>`SETTINGS_ENCRYPTION_KEY`: `CampusCloud2025SecretKey!` | Gestor de respaldos cifrados |
+| **SQL Server** | `DoubleCloud-sqlserver` | `mcr.microsoft.com/mssql/server:2025-latest` | `1434:1433` | `sa` | `${MSSQL_SA_PASSWORD}` (en `.env`) | Base de datos relacional (Usuarios/Roles) |
+| **MongoDB** | `DoubleCloud-mongodb` | `mongo:8` | `27018:27017` | `admin` | `${MONGO_INITDB_ROOT_PASSWORD}` (en `.env`) | Base de datos documental (Ficheros/Docs) |
+| **SILO (S3)** | `DoubleCloud-silo` | `pgsty/silo:latest` | `9000:9000`<br>`9001:9001` | `${MINIO_ROOT_USER}` | `${MINIO_ROOT_PASSWORD}` (en `.env`) | Puerto 9000: API S3<br>Puerto 9001: Consola Web |
+| **Duplicati** | `DoubleCloud-duplicati` | `linuxserver/duplicati:latest` | `8200:8200` | admin (inicial) | Config en Web UI *(reemplazado en Fase 4 por `backup-scheduler`)* | Gestor de respaldos inicial |
 
 ---
 
